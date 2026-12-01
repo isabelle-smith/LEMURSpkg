@@ -2,7 +2,6 @@
 title: "CHANGELOG"
 subtitle: "`LEMURSpkg`"
 author: "Isabelle Smith"
-date: "\today"
 output:
   html_document: default
   pdf_document: default
@@ -19,6 +18,12 @@ output:
 +:=========:+:===========:+:=============================================================================================+
 | 20261123  | 0.0.1.7900  | - created `CHANGELOG.md`                                                                     |
 |           |             | - updated `fn_read_qualtrics_data` to handle `uvmid` and `uvmSurveyID` separately            |
++-----------+-------------+----------------------------------------------------------------------------------------------+
+| 20261201  | 0.0.1.7905  | - updated `fn_read_qualtrics_data` error checking to accept `uvmid` alone                    |
+|           |             | - updated description for `fn_read_qualtrics_data`                                           |
++-----------+-------------+----------------------------------------------------------------------------------------------+
+| YYYYMMDD  | 0.0.1.xxxx  | - xxx                                                                                        |
+|           |             | - xxx                                                                                        |
 +-----------+-------------+----------------------------------------------------------------------------------------------+
 | YYYYMMDD  | 0.0.1.xxxx  | - xxx                                                                                        |
 |           |             | - xxx                                                                                        |

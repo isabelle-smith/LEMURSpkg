@@ -23,7 +23,7 @@ Use \code{\link[readr:spec_csv]{readr::spec_csv()}} as a helper. Defaults to cha
 
 \item{...}{Additional arguments to \code{\link[readr:read_csv]{readr::read_csv()}}.}
 
-\item{unique_id}{String(s): column corresponding to unique identifier. Column(s) specified must be present in file.}
+\item{unique_id}{String(s): column(s) corresponding to unique identifier. Must be present in file.}
 
 \item{drop_cols}{\emph{Optional.} String(s): columns to remove. Not required to be present in file.}
 
@@ -31,7 +31,7 @@ Use \code{\link[readr:spec_csv]{readr::spec_csv()}} as a helper. Defaults to cha
 
 \item{int_vars}{\emph{Optional.} String(s): columns to convert to integer via \code{\link[=as.integer]{as.integer()}}. Not required to be present in file.}
 
-\item{key_df}{Data frame with columns \code{uvmid} and \code{record_id}; used only if \code{unique_id=c("uvmid","uvmSurveyID")}.}
+\item{key_df}{Data frame with columns \code{uvmid} and \code{record_id}; used only if \code{"uvmid"} is included in \code{unique_id}.}
 }
 \value{
 Data frame without columns listed in \code{drop_cols}, certain Qualtrics columns, and rows that have NA in \code{unique_id}.
@@ -42,9 +42,9 @@ Read-in and lightly clean a Qualtrics CSV.
 \details{
 Columns assumed present in file: \code{unique_id}, StartDate, EndDate, Duration (in seconds). Ideally, columns Finished and Progress also exist.
 
-Qualtrics columns that are removed: Status, IPAddress, RecipientLastName, RecipientFirstName, RecipientEmail, ExternalReference, LocationLatitude, LocationLongitude, DistributionChannel, UserLanguage.
+Qualtrics columns that are removed: Status, IPAddress, RecipientLastName, RecipientFirstName, RecipientEmail, ExternalReference, LocationLatitude, LocationLongitude, ResponseId, ResponseID, DistributionChannel, UserLanguage.
 
-Qualtrics columns that are kept: StartDate, EndDate, Progress, Duration (in seconds), Finished, RecordedDate, ResponseId, ResponseID, SurveyID, and any user-created others.
+Qualtrics columns that are kept: StartDate, EndDate, Progress, Duration (in seconds), Finished, RecordedDate, SurveyID (if present), and any user-created others.
 }
 \examples{
 

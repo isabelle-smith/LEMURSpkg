@@ -6,18 +6,18 @@
 #' @param col_types_spec *Optional.* A list, string, or [readr::cols()] specification of column types. Also accepts `NULL`.
 #'    Use [readr::spec_csv()] as a helper. Defaults to character  for all columns.
 #' @param ... Additional arguments to [readr::read_csv()].
-#' @param unique_id String(s): column corresponding to unique identifier. Column(s) specified must be present in file.
+#' @param unique_id String(s): column(s) corresponding to unique identifier. Must be present in file.
 #' @param drop_cols *Optional.* String(s): columns to remove. Not required to be present in file.
 #' @param num_vars *Optional.* String(s): columns to convert to numeric via [as.numeric()]. Not required to be present in file.
 #' @param int_vars *Optional.* String(s): columns to convert to integer via [as.integer()]. Not required to be present in file.
-#' @param key_df Data frame with columns `uvmid` and `record_id`; used only if `unique_id=c("uvmid","uvmSurveyID")`.
+#' @param key_df Data frame with columns `uvmid` and `record_id`; used only if `"uvmid"` is included in `unique_id`.
 #'
 #' @details
 #' Columns assumed present in file: `unique_id`, StartDate, EndDate, Duration (in seconds). Ideally, columns Finished and Progress also exist.
 #'
-#' Qualtrics columns that are removed: Status, IPAddress, RecipientLastName, RecipientFirstName, RecipientEmail, ExternalReference, LocationLatitude, LocationLongitude, DistributionChannel, UserLanguage.
+#' Qualtrics columns that are removed: Status, IPAddress, RecipientLastName, RecipientFirstName, RecipientEmail, ExternalReference, LocationLatitude, LocationLongitude, ResponseId, ResponseID, DistributionChannel, UserLanguage.
 #'
-#' Qualtrics columns that are kept: StartDate, EndDate, Progress, Duration (in seconds), Finished, RecordedDate, ResponseId, ResponseID, SurveyID, and any user-created others.
+#' Qualtrics columns that are kept: StartDate, EndDate, Progress, Duration (in seconds), Finished, RecordedDate, SurveyID (if present), and any user-created others.
 #'
 #' @returns Data frame without columns listed in `drop_cols`, certain Qualtrics columns, and rows that have NA in `unique_id`.
 #'
@@ -58,6 +58,7 @@ fn_read_qualtrics_data <- function(full_file_path,
   ## ~ ~ ~ ~ ~ ~ ~ << update this manually! >> ~ ~ ~ ~ ~ ~ ~
   possible_unique_ids <- list("PID",
                               "record_id",
+                              "uvmid",
                               c("uvmid","uvmSurveyID"))
   ## ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 
