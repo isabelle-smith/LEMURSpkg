@@ -5,3 +5,4 @@
 ^possible-functions.md$
 ^OLD-.*\.R$
 ^SCRATCH\.Rmd$
+^CHANGELOG\.md$

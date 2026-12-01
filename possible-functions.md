@@ -1,5 +1,14 @@
 
-# Possible Functions
+---
+title: "Possible Functions"
+author: "Isabelle Smith"
+output:
+  word_document: default
+  pdf_document: default
+  html_document: default
+---
+
+&nbsp;
 
 devtools::install_github("isabelletsmith/LEMURSpkg")
 

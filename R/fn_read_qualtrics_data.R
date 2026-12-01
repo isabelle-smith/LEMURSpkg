@@ -185,15 +185,19 @@ fn_read_qualtrics_data <- function(full_file_path,
           function(df)  dplyr::relocate(df, dplyr::any_of( c("record_id") )) ) |>
 
 
-    ## filter, add, and move {uvm}:
-    do_if( all((unique_id=="uvmid") | (unique_id=="uvmSurveyID")),
+    ## filter out NAs {uvmSurveyID}:
+    do_if( any(unique_id=="uvmSurveyID"),
+           function(df) dplyr::filter(df, !is.na(.data$uvmSurveyID)) ) |>
+
+    ## filter, add, and move {uvmid}:
+    do_if( any(unique_id=="uvmid"),
           function(df) {
 
             df |>
 
-              dplyr::filter(!is.na(.data$uvmid) & !is.na(.data$uvmSurveyID)) |>           ## filter out id NAs
+              dplyr::filter( !is.na(.data$uvmid) ) |>                                     ## filter out `uvmid` NAs
 
-              dplyr::left_join(key_df, by="uvmid") |>                                     ## adding `record_id` (full_join keeps all rows)
+              dplyr::left_join(key_df, by="uvmid") |>                                     ## add `record_id` (left_join keeps all rows in `df`)
 
               dplyr::relocate(dplyr::any_of( c("uvmSurveyID", "uvmid", "record_id") ))    ## move columns to the front of the dataframe
 
