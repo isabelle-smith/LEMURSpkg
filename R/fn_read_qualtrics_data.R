@@ -201,8 +201,6 @@ fn_read_qualtrics_data <- function(full_file_path,
 
             df |>
 
-              dplyr::filter( !is.na(.data$uvmid) ) |>                                     ## filter out `uvmid` NAs
-
               dplyr::left_join(y=key_df, by="uvmid") |>                                   ## add `record_id` (left_join keeps all rows in `df`)
 
               dplyr::relocate(dplyr::any_of( c("uvmSurveyID", "uvmid", "record_id") ))    ## move columns to the front of the dataframe
