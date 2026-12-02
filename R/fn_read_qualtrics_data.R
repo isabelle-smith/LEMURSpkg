@@ -5,8 +5,8 @@
 #' @param full_file_path String: file path to CSV file from Qualtrics. Assumes headers and 2 rows of Qualtrics info are present.
 #' @param col_types_spec *Optional.* A list, string, or [readr::cols()] specification of column types. Also accepts `NULL`.
 #'    Use [readr::spec_csv()] as a helper. Defaults to character  for all columns.
-#' @param ... Additional arguments to [readr::read_csv()].
 #' @param unique_id String(s): column(s) corresponding to unique identifier. Must be present in file.
+#' @param filter_id Boolean: whether or not to filter out NAs in the `unique_id` column. Defaults to `TRUE`.
 #' @param drop_cols *Optional.* String(s): columns to remove. Not required to be present in file.
 #' @param num_vars *Optional.* String(s): columns to convert to numeric via [as.numeric()]. Not required to be present in file.
 #' @param int_vars *Optional.* String(s): columns to convert to integer via [as.integer()]. Not required to be present in file.
@@ -47,8 +47,8 @@
 
 fn_read_qualtrics_data <- function(full_file_path,
                                    col_types_spec=list(.default = "c"),
-                                   ...,
                                    unique_id,
+                                   filter_id=TRUE,
                                    drop_cols=c(),
                                    num_vars=c(),
                                    int_vars=c(),
@@ -124,7 +124,7 @@ fn_read_qualtrics_data <- function(full_file_path,
   df <- readr::read_csv(full_file_path,
                         col_names = df_names, ## column names from above
                         skip = 3,
-                        name_repair = ~ make.unique(make.names(.x, unique = FALSE), sep="_"), ## anonymous function
+                        name_repair = ~make.unique(make.names(.x, unique = FALSE), sep="_"), ## anonymous function on `.x`
                         col_types = col_types_spec,
                         progress = FALSE,
                         show_col_types = FALSE) |>
@@ -177,7 +177,7 @@ fn_read_qualtrics_data <- function(full_file_path,
 
 
     ## filter out id NAs {PID or record_id}:
-    do_if( all((unique_id=="PID") | (unique_id=="record_id")),
+    do_if( ( filter_id==TRUE & all((unique_id=="PID") | (unique_id=="record_id")) ),
           function(df)  dplyr::filter(df, dplyr::if_any(dplyr::matches("^record_id$"), ~!is.na(.x))) ) |>
 
 
@@ -187,8 +187,13 @@ fn_read_qualtrics_data <- function(full_file_path,
 
 
     ## filter out NAs {uvmSurveyID}:
-    do_if( any(unique_id=="uvmSurveyID"),
+    do_if( ( filter_id==TRUE & any(unique_id=="uvmSurveyID") ),
            function(df) dplyr::filter(df, !is.na(.data$uvmSurveyID)) ) |>
+
+
+    ## filter out NAs {uvmSurveyID}:
+    do_if( ( filter_id==TRUE & any(unique_id=="uvmid") ),
+           function(df) dplyr::filter(df, !is.na(.data$uvmid)) ) |>
 
     ## filter, add, and move {uvmid}:
     do_if( any(unique_id=="uvmid"),
@@ -198,7 +203,7 @@ fn_read_qualtrics_data <- function(full_file_path,
 
               dplyr::filter( !is.na(.data$uvmid) ) |>                                     ## filter out `uvmid` NAs
 
-              dplyr::left_join(key_df, by="uvmid") |>                                     ## add `record_id` (left_join keeps all rows in `df`)
+              dplyr::left_join(y=key_df, by="uvmid") |>                                   ## add `record_id` (left_join keeps all rows in `df`)
 
               dplyr::relocate(dplyr::any_of( c("uvmSurveyID", "uvmid", "record_id") ))    ## move columns to the front of the dataframe
 

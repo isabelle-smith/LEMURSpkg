@@ -22,6 +22,9 @@ output:
 | 20261201  | 0.0.1.7905  | - updated `fn_read_qualtrics_data` error checking to accept `uvmid` alone                    |
 |           |             | - updated description for `fn_read_qualtrics_data`                                           |
 +-----------+-------------+----------------------------------------------------------------------------------------------+
+| 20261201  | 0.0.1.7980  | - updated `fn_read_qualtrics_data` to have `filter_id` argument (boolean)                    |
+|           |             | - updated `fn_read_qualtrics_data` to remove `...` argument (passed to `readr::read_csv()`)  |
++-----------+-------------+----------------------------------------------------------------------------------------------+
 | YYYYMMDD  | 0.0.1.xxxx  | - xxx                                                                                        |
 |           |             | - xxx                                                                                        |
 +-----------+-------------+----------------------------------------------------------------------------------------------+
